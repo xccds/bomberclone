@@ -1,0 +1,14 @@
+Control
+AnimationPlayer
+GPUParticles2D
+Sprite2D
+TextureProgressBar
+AudioStreamPlayer
+Timer
+Label
+ColorRect
+CanvasLayer
+TextEdit
+Button
+Popup
+CollisionShape2D

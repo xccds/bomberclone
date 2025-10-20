@@ -1,0 +1,114 @@
+[gd_scene load_steps=15 format=3 uid="uid://coi704sewfvhq"]
+
+[ext_resource type="Script" uid="uid://e2335rlnvxaj" path="res://Scenes/bomb.gd" id="1_gy8dh"]
+[ext_resource type="Texture2D" uid="uid://b7bceu58q2ipe" path="res://Assets/explosions/medium_1.png" id="1_l8kb1"]
+[ext_resource type="Texture2D" uid="uid://dpoquv431hcs" path="res://Assets/map_objects/bombs.png" id="1_yx723"]
+[ext_resource type="Texture2D" uid="uid://dpbn7d0b4ursk" path="res://Assets/explosions/small_2.png" id="2_mkuqu"]
+[ext_resource type="Texture2D" uid="uid://dswrg2ir1oi62" path="res://Assets/explosions/small_0.png" id="3_gy8dh"]
+[ext_resource type="Texture2D" uid="uid://baksip16ua015" path="res://Assets/explosions/large_1.png" id="3_mkuqu"]
+[ext_resource type="Texture2D" uid="uid://qarakn1enwci" path="res://Assets/explosions/small_1.png" id="4_qa8sr"]
+[ext_resource type="AudioStream" uid="uid://bcx5qnh0kb67k" path="res://Assets/music_sfx/bomb-explodes.mp3" id="8_qa8sr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdyat"]
+atlas = ExtResource("1_yx723")
+region = Rect2(0, 0, 23, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fiif"]
+atlas = ExtResource("1_yx723")
+region = Rect2(23, 0, 23, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60xmw"]
+atlas = ExtResource("1_yx723")
+region = Rect2(46, 0, 23, 19)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t0fub"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_mkuqu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_l8kb1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mkuqu")
+}],
+"loop": false,
+"name": &"explosion_large",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_mkuqu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_l8kb1")
+}],
+"loop": false,
+"name": &"explosion_medium",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_gy8dh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qa8sr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_mkuqu")
+}],
+"loop": false,
+"name": &"explosion_small",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kdyat")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fiif")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60xmw")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gy8dh"]
+radius = 7.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t0fub"]
+resource_local_to_scene = true
+
+[node name="Bomb" type="StaticBody2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_gy8dh")
+metadata/_edit_vertical_guides_ = [72.0]
+metadata/_edit_horizontal_guides_ = [-28.0]
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_t0fub")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_gy8dh")
+
+[node name="HitBox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 3
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("CircleShape2D_t0fub")
+
+[node name="ExplosionAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_qa8sr")

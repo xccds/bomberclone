@@ -1,0 +1,300 @@
+[gd_scene load_steps=40 format=3 uid="uid://cjwwcer5vfig6"]
+
+[ext_resource type="Script" uid="uid://1uhbaeofx8nn" path="res://Scenes/ai_player.gd" id="1_fnoj1"]
+[ext_resource type="Shader" uid="uid://bntou1fk6vaab" path="res://Scenes/enemy.gdshader" id="1_qan1f"]
+[ext_resource type="Texture2D" uid="uid://k0h8x5a3euse" path="res://Assets/players/char_01/down_1.png" id="2_qan1f"]
+[ext_resource type="Texture2D" uid="uid://bs6631okrwr7c" path="res://Assets/players/char_01/down_2.png" id="3_pc20y"]
+[ext_resource type="Texture2D" uid="uid://5q1socbhyiyo" path="res://Assets/players/char_01/down_3.png" id="4_lmdyq"]
+[ext_resource type="Texture2D" uid="uid://d4q5f2y1f66v" path="res://Assets/players/char_01/base.png" id="5_uexe5"]
+[ext_resource type="Texture2D" uid="uid://ca72mlcv3rnxq" path="res://Assets/players/char_01/side_1.png" id="6_tvtto"]
+[ext_resource type="Texture2D" uid="uid://54uqh2xx15gb" path="res://Assets/players/char_01/side_2.png" id="7_7lsv5"]
+[ext_resource type="Texture2D" uid="uid://brfbslbn4okol" path="res://Assets/players/char_01/side_3.png" id="8_i1ypu"]
+[ext_resource type="Texture2D" uid="uid://3fb0bxnqdne6" path="res://Assets/players/char_01/up_1.png" id="9_6h7bo"]
+[ext_resource type="Texture2D" uid="uid://5hgxoilwgvnh" path="res://Assets/players/char_01/up_2.png" id="10_pqo8b"]
+[ext_resource type="Texture2D" uid="uid://doij6ua7o2kmb" path="res://Assets/players/char_01/up_3.png" id="11_i25b4"]
+[ext_resource type="Texture2D" uid="uid://n6yofm01emli" path="res://Assets/players/char_03/down_1.png" id="12_ra135"]
+[ext_resource type="Texture2D" uid="uid://bllx6rr4ikqsu" path="res://Assets/players/char_03/down_2.png" id="13_cbdm0"]
+[ext_resource type="Texture2D" uid="uid://dp3oqrbcsdkja" path="res://Assets/players/char_03/down_3.png" id="14_4it1q"]
+[ext_resource type="Texture2D" uid="uid://xkesbncl8xxa" path="res://Assets/players/char_03/base.png" id="15_5brup"]
+[ext_resource type="Texture2D" uid="uid://cmf6su0uwxo76" path="res://Assets/players/char_03/side_1.png" id="16_bqaqi"]
+[ext_resource type="Texture2D" uid="uid://cp677olg8pevc" path="res://Assets/players/char_03/side_2.png" id="17_xblvv"]
+[ext_resource type="Texture2D" uid="uid://c0oxawkavtvrb" path="res://Assets/players/char_03/side_3.png" id="18_k45xq"]
+[ext_resource type="Texture2D" uid="uid://cogwoihkohji2" path="res://Assets/players/char_03/up_1.png" id="19_4tmpd"]
+[ext_resource type="Texture2D" uid="uid://cfg3sfmi6rcwt" path="res://Assets/players/char_03/up_2.png" id="20_i28sv"]
+[ext_resource type="Texture2D" uid="uid://dj1xabqifkgpb" path="res://Assets/players/char_03/up_3.png" id="21_dq8hd"]
+[ext_resource type="Texture2D" uid="uid://bkfwjsq6dmx45" path="res://Assets/players/char_02/down_1.png" id="22_0a4rt"]
+[ext_resource type="Texture2D" uid="uid://ij6kc8twmg3w" path="res://Assets/players/char_02/down_2.png" id="23_x1hwg"]
+[ext_resource type="Texture2D" uid="uid://b6ab23ncuufc3" path="res://Assets/players/char_02/down_3.png" id="24_780c5"]
+[ext_resource type="Texture2D" uid="uid://divc4iotekwol" path="res://Assets/players/char_02/base.png" id="25_l07m7"]
+[ext_resource type="Texture2D" uid="uid://dhg2nap6h2ndr" path="res://Assets/players/char_02/side_1.png" id="26_ig7pm"]
+[ext_resource type="Texture2D" uid="uid://cui001gq0eoyw" path="res://Assets/players/char_02/side_2.png" id="27_oej4w"]
+[ext_resource type="Texture2D" uid="uid://bebun6tymh1r6" path="res://Assets/players/char_02/side_3.png" id="28_c6rpp"]
+[ext_resource type="Texture2D" uid="uid://d0pr7uhsyva85" path="res://Assets/players/char_02/up_1.png" id="29_qacr5"]
+[ext_resource type="Texture2D" uid="uid://c4y32t2vt43b5" path="res://Assets/players/char_02/up_2.png" id="30_66b5r"]
+[ext_resource type="Texture2D" uid="uid://bc2ux3ufepxr0" path="res://Assets/players/char_02/up_3.png" id="31_7cddt"]
+[ext_resource type="AudioStream" uid="uid://bmulyofhtfihd" path="res://Assets/music_sfx/enemy-dies.mp3" id="33_qan1f"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qan1f"]
+resource_local_to_scene = true
+shader = ExtResource("1_qan1f")
+shader_parameter/fragment_number = Vector2(10, 10)
+shader_parameter/dissolve_state = 1.0
+shader_parameter/random_strength = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ypfnu"]
+radius = 6.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f60y1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qan1f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_pc20y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_lmdyq")
+}],
+"loop": true,
+"name": &"blue_down",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_uexe5")
+}],
+"loop": true,
+"name": &"blue_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_tvtto")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_7lsv5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_i1ypu")
+}],
+"loop": true,
+"name": &"blue_side",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_6h7bo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_pqo8b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_i25b4")
+}],
+"loop": true,
+"name": &"blue_up",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_ra135")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_cbdm0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_4it1q")
+}],
+"loop": true,
+"name": &"grey_down",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_5brup")
+}],
+"loop": true,
+"name": &"grey_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_bqaqi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_xblvv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_k45xq")
+}],
+"loop": true,
+"name": &"grey_side",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_4tmpd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_i28sv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_dq8hd")
+}],
+"loop": true,
+"name": &"grey_up",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_0a4rt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_x1hwg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_780c5")
+}],
+"loop": true,
+"name": &"orange_down",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_l07m7")
+}],
+"loop": true,
+"name": &"orange_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("26_ig7pm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_oej4w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_c6rpp")
+}],
+"loop": true,
+"name": &"orange_side",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_qacr5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_66b5r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_7cddt")
+}],
+"loop": true,
+"name": &"orange_up",
+"speed": 10.0
+}]
+
+[sub_resource type="Animation" id="Animation_1dp5w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/dissolve_state")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ghaa6"]
+resource_name = "explode"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/dissolve_state")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 0.6),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(3, 3)]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DieAudio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("33_qan1f")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/2/use_blend = true
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_auwsv"]
+_data = {
+&"RESET": SubResource("Animation_1dp5w"),
+&"explode": SubResource("Animation_ghaa6")
+}
+
+[node name="AIPlayer" type="CharacterBody2D" groups=["AIPlayer"]]
+material = SubResource("ShaderMaterial_qan1f")
+collision_mask = 4
+script = ExtResource("1_fnoj1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ypfnu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+use_parent_material = true
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_f60y1")
+animation = &"blue_idle"
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="DieAudio" type="AudioStreamPlayer" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_auwsv")
+}

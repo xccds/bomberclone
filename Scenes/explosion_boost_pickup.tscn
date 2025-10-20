@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://dudhovsb6uy20"]
+
+[ext_resource type="Script" uid="uid://c463gh5fem7jp" path="res://Scenes/explosion_boost_pickup.gd" id="1_n21yb"]
+[ext_resource type="Texture2D" uid="uid://gwev6y65imcw" path="res://Assets/pickups/power_up.png" id="2_mu8pp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m0pkh"]
+radius = 7.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2gms"]
+atlas = ExtResource("2_mu8pp")
+region = Rect2(0, 0, 19, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8k4j6"]
+atlas = ExtResource("2_mu8pp")
+region = Rect2(19, 0, 19, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ell6l"]
+atlas = ExtResource("2_mu8pp")
+region = Rect2(38, 0, 19, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m0pkh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2gms")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8k4j6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ell6l")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="ExplosionBoostPickup" type="Area2D"]
+script = ExtResource("1_n21yb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_m0pkh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_m0pkh")
+animation = &"idle"
+autoplay = "idle"

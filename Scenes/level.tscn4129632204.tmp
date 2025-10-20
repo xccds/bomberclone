@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://csvb0kilye0yl"]
+
+[ext_resource type="Script" uid="uid://curgf3i7mind1" path="res://Scenes/level.gd" id="1_k5f4k"]
+[ext_resource type="TileSet" uid="uid://koyvsbu4fobp" path="res://Resources/level.tres" id="1_tumq0"]
+[ext_resource type="Script" uid="uid://cl2qvrxenah23" path="res://Scenes/camera_2d.gd" id="3_6phgx"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_k5f4k")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+script = ExtResource("3_6phgx")
+
+[node name="BackGround" type="TileMapLayer" parent="."]
+self_modulate = Color(1, 1, 1, 0.376471)
+tile_set = ExtResource("1_tumq0")
+
+[node name="Breakable" type="TileMapLayer" parent="." groups=["Wall"]]
+tile_set = ExtResource("1_tumq0")
+
+[node name="BombHolder" type="Node2D" parent="."]
+
+[node name="UnBreakable" type="TileMapLayer" parent="." groups=["Wall"]]
+tile_set = ExtResource("1_tumq0")
+
+[node name="SpawnHolder" type="Node2D" parent="."]
+
+[node name="PickupHolder" type="Node2D" parent="."]
+
+[node name="EnemiesHolder" type="Node2D" parent="."]

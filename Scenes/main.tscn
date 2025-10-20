@@ -1,0 +1,358 @@
+[gd_scene load_steps=12 format=3 uid="uid://bky3q4fakc0l"]
+
+[ext_resource type="Script" uid="uid://d1yk6i0lxq0jv" path="res://Scenes/main.gd" id="1_344ge"]
+[ext_resource type="FontFile" uid="uid://v660se06ixrr" path="res://Assets/fonts/Stacked pixel.ttf" id="1_jjgbg"]
+[ext_resource type="StyleBox" uid="uid://ct1y1bqbu3pyc" path="res://Resources/Hover_Button_Style.tres" id="2_8gbba"]
+[ext_resource type="FontFile" uid="uid://ds7hjvwew2ekh" path="res://Assets/fonts/Covenant5x5.ttf" id="2_jjvhh"]
+[ext_resource type="StyleBox" uid="uid://mlhh4stn2qxt" path="res://Resources/Normal_Button_Style.tres" id="3_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://bhnj5n8wxui8m" path="res://Assets/ui_items/info_icon.png" id="5_6bp64"]
+[ext_resource type="Texture2D" uid="uid://c2pkmbknippkq" path="res://Assets/ui_items/game_info.png" id="6_344ge"]
+[ext_resource type="FontFile" uid="uid://digbq0mlkbh3p" path="res://Assets/fonts/Schr攄inger.ttf" id="7_ynf5e"]
+[ext_resource type="AudioStream" uid="uid://wlm2g6b3thc8" path="res://Assets/music_sfx/menu-music.mp3" id="9_ynf5e"]
+[ext_resource type="AudioStream" uid="uid://mmjj0jtmjv3e" path="res://Assets/music_sfx/select-sound-121244.mp3" id="10_hptm8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bo1nx"]
+font = ExtResource("1_jjgbg")
+font_size = 100
+font_color = Color(0.972549, 0.690196, 0.25098, 1)
+shadow_color = Color(0.0470588, 0.0470588, 0.0470588, 1)
+shadow_offset = Vector2(3, 4)
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_344ge")
+
+[node name="StartScreen" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0470588, 0.0470588, 0.0470588, 1)
+
+[node name="GameTitle" type="ColorRect" parent="StartScreen"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -350.0
+offset_top = 20.0
+offset_right = 350.0
+offset_bottom = 220.0
+grow_horizontal = 2
+color = Color(0.972549, 0.690196, 0.25098, 1)
+
+[node name="Container" type="ColorRect" parent="StartScreen/GameTitle"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -345.0
+offset_top = -95.0
+offset_right = 345.0
+offset_bottom = 95.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.815686, 0.12549, 0.219608, 1)
+
+[node name="Label" type="Label" parent="StartScreen/GameTitle/Container"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "BOMBER CLONE"
+label_settings = SubResource("LabelSettings_bo1nx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NewGameButton" type="Button" parent="StartScreen"]
+layout_mode = 0
+offset_left = 315.0
+offset_top = 269.0
+offset_right = 815.0
+offset_bottom = 359.0
+theme_override_colors/font_hover_pressed_color = Color(0.0470588, 0.0470588, 0.0470588, 1)
+theme_override_colors/font_color = Color(0.972549, 0.690196, 0.25098, 1)
+theme_override_fonts/font = ExtResource("2_jjvhh")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/hover = ExtResource("2_8gbba")
+theme_override_styles/normal = ExtResource("3_jjvhh")
+text = "NEW GAME"
+
+[node name="LoadGameButton" type="Button" parent="StartScreen"]
+layout_mode = 0
+offset_left = 315.0
+offset_top = 379.0
+offset_right = 815.0
+offset_bottom = 469.0
+theme_override_colors/font_hover_pressed_color = Color(0.0470588, 0.0470588, 0.0470588, 1)
+theme_override_colors/font_color = Color(0.972549, 0.690196, 0.25098, 1)
+theme_override_fonts/font = ExtResource("2_jjvhh")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/hover = ExtResource("2_8gbba")
+theme_override_styles/normal = ExtResource("3_jjvhh")
+text = "LOAD GAME"
+
+[node name="ExitGameButton" type="Button" parent="StartScreen"]
+layout_mode = 1
+offset_left = 315.0
+offset_top = 489.0
+offset_right = 815.0
+offset_bottom = 579.0
+theme_override_colors/font_hover_pressed_color = Color(0.0470588, 0.0470588, 0.0470588, 1)
+theme_override_colors/font_color = Color(0.972549, 0.690196, 0.25098, 1)
+theme_override_fonts/font = ExtResource("2_jjvhh")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/hover = ExtResource("2_8gbba")
+theme_override_styles/normal = ExtResource("3_jjvhh")
+text = "EXIT GAME"
+
+[node name="GameInfoButton" type="Button" parent="StartScreen"]
+layout_mode = 0
+offset_left = 1030.0
+offset_top = 525.0
+offset_right = 1538.0
+offset_bottom = 1033.0
+scale = Vector2(0.2, 0.2)
+icon = ExtResource("5_6bp64")
+
+[node name="GameInfoScreen" type="Control" parent="StartScreen"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="StartScreen/GameInfoScreen"]
+texture = ExtResource("6_344ge")
+centered = false
+
+[node name="CloseButton" type="Button" parent="StartScreen/GameInfoScreen"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -89.0
+offset_top = 20.0
+offset_right = -25.0
+offset_bottom = 78.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("7_ynf5e")
+theme_override_font_sizes/font_size = 50
+text = "X"
+
+[node name="GameModePopup" type="Control" parent="StartScreen"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Border" type="ColorRect" parent="StartScreen/GameModePopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.972549, 0.690196, 0.25098, 1)
+
+[node name="Container" type="ColorRect" parent="StartScreen/GameModePopup/Border"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -571.0
+offset_top = -319.0
+offset_right = 571.0
+offset_bottom = 319.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0470588, 0.0470588, 0.0470588, 1)
+
+[node name="Label" type="Label" parent="StartScreen/GameModePopup/Border/Container"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -216.0
+offset_top = -129.0
+offset_right = 216.0
+offset_bottom = -86.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_ynf5e")
+theme_override_font_sizes/font_size = 40
+text = "CHOOSE A GAME MODE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NormalModeButton" type="Button" parent="StartScreen/GameModePopup/Border/Container"]
+layout_mode = 0
+offset_left = 362.0
+offset_top = 269.0
+offset_right = 762.0
+offset_bottom = 369.0
+theme_override_fonts/font = ExtResource("2_jjvhh")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/hover = ExtResource("2_8gbba")
+theme_override_styles/normal = ExtResource("3_jjvhh")
+text = "NORMAL"
+
+[node name="BattleModeButton" type="Button" parent="StartScreen/GameModePopup/Border/Container"]
+layout_mode = 0
+offset_left = 362.0
+offset_top = 413.0
+offset_right = 762.0
+offset_bottom = 513.0
+theme_override_fonts/font = ExtResource("2_jjvhh")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/hover = ExtResource("2_8gbba")
+theme_override_styles/normal = ExtResource("3_jjvhh")
+text = "BATTLE"
+
+[node name="CloseModeButton" type="Button" parent="StartScreen/GameModePopup/Border/Container"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -64.0
+offset_bottom = 58.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("7_ynf5e")
+theme_override_font_sizes/font_size = 50
+text = "X"
+
+[node name="AISelectionPopup" type="Control" parent="StartScreen"]
+auto_translate_mode = 1
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Border" type="ColorRect" parent="StartScreen/AISelectionPopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.972549, 0.690196, 0.25098, 1)
+
+[node name="Container" type="ColorRect" parent="StartScreen/AISelectionPopup/Border"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -571.0
+offset_top = -319.0
+offset_right = 571.0
+offset_bottom = 319.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0470588, 0.0470588, 0.0470588, 1)
+
+[node name="AILabel" type="Label" parent="StartScreen/AISelectionPopup/Border/Container"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -216.0
+offset_top = -129.0
+offset_right = 216.0
+offset_bottom = -86.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_ynf5e")
+theme_override_font_sizes/font_size = 35
+text = "NUMBER OF AI PLAYERS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ErrorLabel" type="Label" parent="StartScreen/AISelectionPopup/Border/Container"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -262.0
+offset_top = -43.0
+offset_right = 262.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.423529, 0.423529, 0.423529, 1)
+theme_override_fonts/font = ExtResource("7_ynf5e")
+theme_override_font_sizes/font_size = 25
+text = "Please select bwtween 1-3 AI Player"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AIAmountTextEdit" type="TextEdit" parent="StartScreen/AISelectionPopup/Border/Container"]
+layout_mode = 0
+offset_left = 362.0
+offset_top = 250.0
+offset_right = 762.0
+offset_bottom = 330.0
+placeholder_text = "1-3"
+
+[node name="StartButton" type="Button" parent="StartScreen/AISelectionPopup/Border/Container"]
+layout_mode = 0
+offset_left = 362.0
+offset_top = 430.0
+offset_right = 762.0
+offset_bottom = 530.0
+theme_override_fonts/font = ExtResource("2_jjvhh")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/hover = ExtResource("2_8gbba")
+theme_override_styles/normal = ExtResource("3_jjvhh")
+text = "START GAME"
+
+[node name="CloseModeButton" type="Button" parent="StartScreen/AISelectionPopup/Border/Container"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -64.0
+offset_bottom = 58.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("7_ynf5e")
+theme_override_font_sizes/font_size = 50
+text = "X"
+
+[node name="Menumusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_ynf5e")
+volume_db = -10.0
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("10_hptm8")

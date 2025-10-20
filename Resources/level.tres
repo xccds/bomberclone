@@ -1,0 +1,41 @@
+[gd_resource type="TileSet" load_steps=7 format=3 uid="uid://koyvsbu4fobp"]
+
+[ext_resource type="Texture2D" uid="uid://iwy51rn5yuoi" path="res://Assets/map_objects/breakable_0.png" id="1_rhmin"]
+[ext_resource type="Texture2D" uid="uid://djw8o0nyyrpml" path="res://Assets/map_objects/ground_0.png" id="2_6wvnk"]
+[ext_resource type="Texture2D" uid="uid://dotindeo00uvq" path="res://Assets/map_objects/wall_0.png" id="3_e1ayo"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8ix5t"]
+resource_name = "unbreakable"
+texture = ExtResource("1_rhmin")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hsai4"]
+resource_name = "background"
+texture = ExtResource("2_6wvnk")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rxjdy"]
+resource_name = "breakable"
+texture = ExtResource("3_e1ayo")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[resource]
+physics_layer_0/collision_layer = 4
+physics_layer_0/collision_mask = 3
+sources/0 = SubResource("TileSetAtlasSource_8ix5t")
+sources/1 = SubResource("TileSetAtlasSource_hsai4")
+sources/2 = SubResource("TileSetAtlasSource_rxjdy")

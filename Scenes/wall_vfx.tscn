@@ -1,0 +1,81 @@
+[gd_scene load_steps=9 format=3 uid="uid://dvfiwk5vqjkbf"]
+
+[ext_resource type="Shader" uid="uid://dqn44ui2teq01" path="res://Scenes/wall_vfx.gdshader" id="1_25ecl"]
+[ext_resource type="Texture2D" uid="uid://dotindeo00uvq" path="res://Assets/map_objects/wall_0.png" id="2_p2n4b"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_25ecl"]
+noise_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_p2n4b"]
+noise = SubResource("FastNoiseLite_25ecl")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lbatn"]
+shader = ExtResource("1_25ecl")
+shader_parameter/sample_tex = SubResource("NoiseTexture2D_p2n4b")
+shader_parameter/threshold = 0.0
+shader_parameter/edge_width = 0.4
+shader_parameter/edge_color = Color(1, 0.6, 0, 1)
+shader_parameter/edge_intensity = 2.0
+
+[sub_resource type="Animation" id="Animation_25ecl"]
+resource_name = "dissolve"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/threshold")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_p2n4b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/threshold")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lbatn"]
+_data = {
+&"RESET": SubResource("Animation_p2n4b"),
+&"dissolve": SubResource("Animation_25ecl")
+}
+
+[node name="Sprite2D" type="Sprite2D"]
+material = SubResource("ShaderMaterial_lbatn")
+texture = ExtResource("2_p2n4b")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_lbatn")
+}
+autoplay = "dissolve"
